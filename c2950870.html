@@ -1,24 +1,14 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+<meta name="tournament" content="c2950870">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- preview -->
-<meta name="tournament" content="c2950870">
-<meta name="version" content="my4nqx5o">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Big Bash League 2026 sweepstake">
-<meta property="og:description" content="13 games played. Tap for standings, fixtures and your team.">
-<meta property="og:url" content="https://cricket-results.github.io/c2950870.html?v=my4nqx5o">
-<meta property="og:image" content="https://cricket-results.github.io/data/c2950870.jpg?v=my4nqx5o">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<title>Big Bash League 2026 sweepstake</title>
-<!-- /preview -->
+<meta property="og:title" content="Cricket results">
+<meta property="og:description" content="Standings, fixtures and your team">
+<title>Cricket results</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap">
 <style>
 :root{--ink:#12241B;--soft:#43564C;--line:#CFDAD3;--in:#E3F1E8}
@@ -67,7 +57,7 @@ input::placeholder{color:#5F7268;opacity:1}
 </style>
 </head>
 <body>
-<header><div class="in"><h1 id="title">Cricket sweepstake</h1><p id="sub">Loading…</p></div></header>
+<header><div class="in"><h1 id="title">Cricket results</h1><p id="sub">Loading…</p></div></header>
 <main class="in" id="main"></main>
 <script>
 'use strict';
@@ -105,7 +95,7 @@ function tables() {
   const f = q.trim().toLowerCase();
   // Whole tournaments have the latest stage first, because that is what people come for.
   const list = [...D.tables].sort((a, b) => b.stage - a.stage).map((g) => ({ ...g, rows: g.rows.filter((r) => !f || D.teams[r.teamId].name.toLowerCase().includes(f) || D.teams[r.teamId].people.some((n) => n.toLowerCase().includes(f))) })).filter((g) => g.rows.length);
-  if (!list.length) return '<p>Nobody by that name is in this sweepstake.</p>';
+  if (!list.length) return '<p>Nobody by that name is in this one.</p>';
   return list.map((g) => `<section class="card" aria-label="${esc(g.name)}">${D.tables.length > 1 ? `<h2>${esc(g.name)}</h2>` : ''}<div class="grid heads" aria-hidden="true"><span></span><span>Team</span><span class="c">P</span><span class="r">NRR</span><span class="c">Pts</span></div>
   ${g.rows.map((r) => { const t = D.teams[r.teamId], k = g.name + r.teamId, on = open === k; return `<div class="item${r.inPlace ? ' up' : ''}"><button type="button" class="grid" data-open="${esc(k)}" aria-expanded="${on}"><span>${r.position}</span><span class="t">${dot(t)}<span><b>${esc(t.name)}</b><small>${esc(t.people.join(', '))}</small>${r.status ? `<span class="tag">${r.status === 'out' ? 'Out' : 'Through'}</span>` : ''}</span></span><span class="c">${r.played}</span><span class="r">${rate(r.nrr)}</span><span class="c pts">${r.points}</span></button>${on ? details(r) : ''}</div>`; }).join('')}</section>`).join('');
 }
@@ -141,8 +131,8 @@ document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.tar
     // Results published before there could be more than two prizes
     D.prizes.list ||= [{ word: 'First', each: D.prizes.winner }, { word: 'Second', each: D.prizes.second }];
     D.winnings ||= [D.winnerId, D.runnerUpId].flatMap((t, i) => (t && D.winnerId ? [{ ...D.prizes.list[i], teams: [t] }] : []));
-    document.title = `${D.name} sweepstake`;
-    $('#title').textContent = `${D.name} sweepstake`;
+    document.title = D.name;
+    $('#title').textContent = D.name;
     $('#sub').textContent = `Updated ${day(D.updated)}, ${time(D.updated)}. ${D.played} game${D.played === 1 ? '' : 's'} played.`;
     draw();
   } catch {
