@@ -39,7 +39,13 @@ input::placeholder{color:#5F7268;opacity:1}
 .pts{font-weight:700;font-size:19px}
 .dot{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 14px "Barlow Condensed","Arial Narrow",sans-serif}
 .dot.s{width:26px;height:26px;font-size:11px}
-.more{padding:14px 14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.more{padding:14px 14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.more details{border-top:1px solid var(--line);margin:0 -14px;padding:0 14px}.more details+details{margin-top:-14px}
+.more summary{display:flex;align-items:center;gap:8px;min-height:52px;cursor:pointer;list-style:none;margin:0 -14px;padding:0 14px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:9px;height:9px;margin:0 5px 0 auto;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.more details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.more details>:last-child:not(summary){margin-bottom:14px}.more summary+.m{border:0;padding-top:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}
 .stats .big{font-size:28px}.soft{color:var(--soft);font-size:14px}
 .m{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
@@ -61,6 +67,7 @@ input::placeholder{color:#5F7268;opacity:1}
 <script>
 'use strict';
 let D = null, tab = 'table', open = '', q = '', all = false;
+const shown = { next: true, results: false, cricketers: false }; // stays as people leave it when they open another team
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
@@ -77,6 +84,8 @@ function match(m) {
   return `<div class="m"><span class="soft">${esc(when)}${m.venue ? ', ' + esc(m.venue) : ''} ${m.label ? `<span class="tag">${esc(m.label)}</span>` : ''}${m.status === 'live' ? '<span class="tag">In play</span>' : ''}</span>${line(m.home, m.homeName, m.homeScore)}${line(m.away, m.awayName, m.awayScore)}${m.report ? `<span class="soft">${esc(m.report)}</span>` : ''}</div>`;
 }
 
+const section = (k, title, body) => `<details data-part="${k}"${shown[k] ? ' open' : ''}><summary><h3>${title}</h3></summary>${body}</details>`;
+
 function details(r) {
   const t = D.teams[r.teamId];
   const mine = D.matches.filter((m) => m.home === r.teamId || m.away === r.teamId);
@@ -85,9 +94,9 @@ function details(r) {
   const stat = (v, l) => `<div><div class="big">${v}</div><div class="soft">${l}</div></div>`;
   return `<div class="more"><div class="stats">${stat(r.won, 'Won')}${stat(r.lost, 'Lost')}${stat(r.left, 'To play')}${stat(r.max, 'Max points')}</div>
   ${r.tied || r.noResult ? `<p class="note">Also ${r.tied ? r.tied + ' tied' : ''}${r.tied && r.noResult ? ' and ' : ''}${r.noResult ? r.noResult + ' with no result' : ''}.</p>` : ''}
-  ${next ? `<div><h3>Next match</h3>${match(next)}</div>` : ''}
-  <div><h3>Results</h3>${past.map(match).join('') || '<p class="note">No games played yet.</p>'}</div>
-  ${t.cricketers.length ? `<div><h3>Cricketers</h3><table class="crick"><thead><tr><th scope="col">Player</th><th scope="col">Games</th><th scope="col">Runs</th><th scope="col">Best</th><th scope="col">Wkts</th></tr></thead><tbody>${t.cricketers.map((c) => `<tr><th scope="row">${esc(c.name)}<small>${esc([c.role, c.strikeRate ? 'strike rate ' + c.strikeRate : '', c.economy !== null ? 'economy ' + c.economy : ''].filter(Boolean).join(', '))}</small></th><td>${c.matches}</td><td>${c.runs}</td><td>${c.best}</td><td>${c.wickets}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+  ${next ? section('next', 'Next match', match(next)) : ''}
+  ${section('results', 'Results', past.map(match).join('') || '<p class="note">No games played yet.</p>')}
+  ${t.cricketers.length ? section('cricketers', 'Cricketers', `<table class="crick"><thead><tr><th scope="col">Player</th><th scope="col">Games</th><th scope="col">Runs</th><th scope="col">Best</th><th scope="col">Wkts</th></tr></thead><tbody>${t.cricketers.map((c) => `<tr><th scope="row">${esc(c.name)}<small>${esc([c.role, c.strikeRate ? 'strike rate ' + c.strikeRate : '', c.economy !== null ? 'economy ' + c.economy : ''].filter(Boolean).join(', '))}</small></th><td>${c.matches}</td><td>${c.runs}</td><td>${c.best}</td><td>${c.wickets}</td></tr>`).join('')}</tbody></table>`) : ''}</div>`;
 }
 
 function tables() {
@@ -118,6 +127,7 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.open) { open = open === b.dataset.open ? '' : b.dataset.open; $('#tables').innerHTML = tables(); [...document.querySelectorAll('[data-open]')].find((x) => x.dataset.open === b.dataset.open)?.focus(); }
   else if ('all' in b.dataset) { all = !all; draw(); $('[data-all]')?.focus(); }
 });
+document.addEventListener('toggle', (e) => { if (e.target.dataset.part) shown[e.target.dataset.part] = e.target.open; }, true);
 document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value; $('#tables').innerHTML = tables(); } });
 
 (async () => {
