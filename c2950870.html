@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- preview -->
+<meta name="tournament" content="c2950870">
+<meta name="version" content="my4nqx5o">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Big Bash League 2026 sweepstake">
+<meta property="og:description" content="13 games played. Tap for standings, fixtures and your team.">
+<meta property="og:url" content="https://cricket-results.github.io/c2950870.html?v=my4nqx5o">
+<meta property="og:image" content="https://cricket-results.github.io/data/c2950870.jpg?v=my4nqx5o">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Big Bash League 2026 sweepstake</title>
+<!-- /preview -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#12241B;--soft:#43564C;--line:#CFDAD3;--in:#E3F1E8}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF2EE;color:var(--ink);font:16px/1.4 Barlow,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:38px;overflow-wrap:anywhere}h2{font-size:24px}h3{font-size:22px}
+p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #E0A100;outline-offset:2px}
+header{background:#0B3D29;color:#fff;padding:22px 16px 18px}
+.in{max-width:760px;margin:0 auto}
+main{padding:14px 12px 32px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:6px;padding:5px;background:#D8E3DC;border-radius:12px}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:8px;background:none;font-weight:600;font-size:17px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+input{min-height:48px;padding:0 12px;border:1px solid #8DA196;border-radius:8px;background:#fff;font-weight:400;font-size:16px;width:100%}
+input::placeholder{color:#5F7268;opacity:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card>h2{padding:14px 12px 4px}
+.grid{display:grid;grid-template-columns:20px minmax(0,1fr) 24px 58px 32px;gap:8px;align-items:center;padding:10px 12px;font-variant-numeric:tabular-nums}
+.heads{font-size:14px;font-weight:600;color:var(--soft)}
+.c{text-align:center}.r{text-align:right}
+.item{border-top:1px solid var(--line)}
+.item>button{width:100%;border:0;background:#fff;text-align:left;cursor:pointer}
+.item.up>button{background:var(--in)}
+.t{display:flex;align-items:center;gap:10px;min-width:0}
+.t b{display:block;font-weight:600}.t small{display:block;font-size:14px;color:#3A4D43;overflow-wrap:anywhere}
+.pts{font-weight:700;font-size:19px}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 14px "Barlow Condensed","Arial Narrow",sans-serif}
+.dot.s{width:26px;height:26px;font-size:11px}
+.more{padding:14px 14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}
+.stats .big{font-size:28px}.soft{color:var(--soft);font-size:14px}
+.m{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.m div{display:flex;align-items:center;gap:8px}.m div span:nth-child(2){flex:1}.won{font-weight:700}
+.pad{padding:4px 14px}
+.crick{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.crick th,.crick td{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-weight:400;vertical-align:top}
+.crick thead th{border:0;font-size:14px;color:var(--soft);font-weight:600}
+.crick th:first-child{text-align:left}.crick small{display:block;color:var(--soft);font-size:13px}
+.wide{width:100%;min-height:46px;border:1px solid #8DA196;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;margin:8px 0 12px}
+.win{background:#F2C230;border-radius:12px;padding:16px}
+.tag{font-size:13px;font-weight:600;background:#E6ECE8;border-radius:6px;padding:1px 7px}
+.note{font-size:15px;color:#3A4D43}
+</style>
+</head>
+<body>
+<header><div class="in"><h1 id="title">Cricket sweepstake</h1><p id="sub">Loading…</p></div></header>
+<main class="in" id="main"></main>
+<script>
+'use strict';
+let D = null, tab = 'table', open = '', q = '', all = false;
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const money = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const uk = (o) => (s) => new Date(s).toLocaleString('en-GB', { timeZone: 'Europe/London', ...o });
+const day = uk({ weekday: 'short', day: 'numeric', month: 'short' });
+const time = uk({ hour: '2-digit', minute: '2-digit' });
+const rate = (n) => (n > 0.0004 ? '+' : n < -0.0004 ? '−' : '') + Math.abs(n).toFixed(3);
+const done = (m) => m.status === 'finished' || m.status === 'noresult';
+const dot = (t, s) => `<span class="dot${s ? ' s' : ''}" aria-hidden="true" style="background:${esc(t ? t.colour : '#5F7268')}">${esc(t ? t.abbr : '?')}</span>`;
+
+function match(m) {
+  const line = (id, name, score) => `<div class="${m.winner && m.winner === id ? 'won' : ''}">${dot(D.teams[id], true)}<span>${esc(D.teams[id]?.name || name || 'To be decided')}</span><span>${esc(score)}</span></div>`;
+  const when = !m.start ? 'Date to be decided' : done(m) ? day(m.start) : `${day(m.start)}, ${time(m.start)} UK time`;
+  return `<div class="m"><span class="soft">${esc(when)}${m.venue ? ', ' + esc(m.venue) : ''} ${m.label ? `<span class="tag">${esc(m.label)}</span>` : ''}${m.status === 'live' ? '<span class="tag">In play</span>' : ''}</span>${line(m.home, m.homeName, m.homeScore)}${line(m.away, m.awayName, m.awayScore)}${m.report ? `<span class="soft">${esc(m.report)}</span>` : ''}</div>`;
+}
+
+function details(r) {
+  const t = D.teams[r.teamId];
+  const mine = D.matches.filter((m) => m.home === r.teamId || m.away === r.teamId);
+  const next = mine.find((m) => !done(m));
+  const past = mine.filter(done).reverse();
+  const stat = (v, l) => `<div><div class="big">${v}</div><div class="soft">${l}</div></div>`;
+  return `<div class="more"><div class="stats">${stat(r.won, 'Won')}${stat(r.lost, 'Lost')}${stat(r.left, 'To play')}${stat(r.max, 'Max points')}</div>
+  ${r.tied || r.noResult ? `<p class="note">Also ${r.tied ? r.tied + ' tied' : ''}${r.tied && r.noResult ? ' and ' : ''}${r.noResult ? r.noResult + ' with no result' : ''}.</p>` : ''}
+  ${next ? `<div><h3>Next match</h3>${match(next)}</div>` : ''}
+  <div><h3>Results</h3>${past.map(match).join('') || '<p class="note">No games played yet.</p>'}</div>
+  ${t.cricketers.length ? `<div><h3>Cricketers</h3><table class="crick"><thead><tr><th scope="col">Player</th><th scope="col">Games</th><th scope="col">Runs</th><th scope="col">Best</th><th scope="col">Wkts</th></tr></thead><tbody>${t.cricketers.map((c) => `<tr><th scope="row">${esc(c.name)}<small>${esc([c.role, c.strikeRate ? 'strike rate ' + c.strikeRate : '', c.economy !== null ? 'economy ' + c.economy : ''].filter(Boolean).join(', '))}</small></th><td>${c.matches}</td><td>${c.runs}</td><td>${c.best}</td><td>${c.wickets}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+}
+
+function tables() {
+  const f = q.trim().toLowerCase();
+  // Whole tournaments have the latest stage first, because that is what people come for.
+  const list = [...D.tables].sort((a, b) => b.stage - a.stage).map((g) => ({ ...g, rows: g.rows.filter((r) => !f || D.teams[r.teamId].name.toLowerCase().includes(f) || D.teams[r.teamId].people.some((n) => n.toLowerCase().includes(f))) })).filter((g) => g.rows.length);
+  if (!list.length) return '<p>Nobody by that name is in this sweepstake.</p>';
+  return list.map((g) => `<section class="card" aria-label="${esc(g.name)}">${D.tables.length > 1 ? `<h2>${esc(g.name)}</h2>` : ''}<div class="grid heads" aria-hidden="true"><span></span><span>Team</span><span class="c">P</span><span class="r">NRR</span><span class="c">Pts</span></div>
+  ${g.rows.map((r) => { const t = D.teams[r.teamId], k = g.name + r.teamId, on = open === k; return `<div class="item${r.inPlace ? ' up' : ''}"><button type="button" class="grid" data-open="${esc(k)}" aria-expanded="${on}"><span>${r.position}</span><span class="t">${dot(t)}<span><b>${esc(t.name)}</b><small>${esc(t.people.join(', '))}</small>${r.status ? `<span class="tag">${r.status === 'out' ? 'Out' : 'Through'}</span>` : ''}</span></span><span class="c">${r.played}</span><span class="r">${rate(r.nrr)}</span><span class="c pts">${r.points}</span></button>${on ? details(r) : ''}</div>`; }).join('')}</section>`).join('');
+}
+
+function draw() {
+  const each = D.prizes.shared ? ' each' : '';
+  const w = D.teams[D.winnerId];
+  const soon = D.matches.filter((m) => !done(m));
+  $('#main').innerHTML = `${w ? `<div class="win"><h2>${esc(w.name)} are the winners</h2>${D.winnings.map((x) => `<p><b>${esc(x.word)}, ${money(x.each)}${each}:</b> ${x.teams.map((id) => { const t = D.teams[id]; return esc(t.people.length ? `${t.people.join(', ')} (${t.name})` : t.name); }).join(' and ')}</p>`).join('')}</div>` : ''}
+  <div class="tabs"><button type="button" data-tab="table" aria-pressed="${tab === 'table'}">Standings</button><button type="button" data-tab="games" aria-pressed="${tab === 'games'}">Fixtures and results</button></div>
+  ${tab === 'table' ? `<label>Find your name<input id="q" type="search" value="${esc(q)}" autocomplete="off"></label><div id="tables" style="display:contents">${tables()}</div>
+  <p class="note">Tap a team for its results, next match and cricketers. Green teams are in the places that go through. Prizes: ${D.prizes.list.map((x) => `${x.word.toLowerCase()} ${money(x.each)}`).join(', ')}${each}.</p>`
+    : `${soon.length ? `<section class="card pad"><h2 style="padding:10px 0">Coming up</h2>${(all ? soon : soon.slice(0, 5)).map(match).join('')}${soon.length > 5 ? `<button type="button" class="wide" data-all>${all ? 'Show fewer' : `Show all ${soon.length} games`}</button>` : ''}</section>` : ''}
+    <section class="card pad"><h2 style="padding:10px 0">Results</h2>${D.matches.filter(done).reverse().map(match).join('') || '<p class="note" style="padding-bottom:12px">No results yet.</p>'}</section>`}`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; draw(); $(`[data-tab=${tab}]`).focus(); }
+  else if (b.dataset.open) { open = open === b.dataset.open ? '' : b.dataset.open; $('#tables').innerHTML = tables(); [...document.querySelectorAll('[data-open]')].find((x) => x.dataset.open === b.dataset.open)?.focus(); }
+  else if ('all' in b.dataset) { all = !all; draw(); $('[data-all]')?.focus(); }
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value; $('#tables').innerHTML = tables(); } });
+
+(async () => {
+  try {
+    // A fresh address each minute gets past old copies held by phones.
+    const get = async (f) => { const r = await fetch(`data/${f}.json?m=${Math.floor(Date.now() / 60000)}`); if (!r.ok) throw new Error(r.status); return r.json(); };
+    const asked = new URLSearchParams(location.search).get('t') || $('meta[name=tournament]')?.content;
+    const id = /^[\w-]{1,40}$/.test(asked || '') ? asked : (await get('latest')).id;
+    D = await get(id);
+    // Results published before there could be more than two prizes
+    D.prizes.list ||= [{ word: 'First', each: D.prizes.winner }, { word: 'Second', each: D.prizes.second }];
+    D.winnings ||= [D.winnerId, D.runnerUpId].flatMap((t, i) => (t && D.winnerId ? [{ ...D.prizes.list[i], teams: [t] }] : []));
+    document.title = `${D.name} sweepstake`;
+    $('#title').textContent = `${D.name} sweepstake`;
+    $('#sub').textContent = `Updated ${day(D.updated)}, ${time(D.updated)}. ${D.played} game${D.played === 1 ? '' : 's'} played.`;
+    draw();
+  } catch {
+    $('#sub').textContent = 'The results could not be loaded. Check your connection and try again.';
+  }
+})();
+</script>
+</body>
+</html>
